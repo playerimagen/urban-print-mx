@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Print | DTF & DTG Experts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --carbon-black: #0a0a0a; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--carbon-black); 
+            color: #fff; 
+            margin: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .font-heading { font-family: 'Archivo Black', sans-serif; }
+        
+        /* Título Principal en una sola línea */
+        .main-hero-title {
+            font-family: 'Archivo Black', sans-serif;
+            font-style: italic;
+            font-size: clamp(2.2rem, 9vw, 6.5rem);
+            line-height: 1;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            margin: 0;
+        }
+
+        /* Estilos de los Recuadros de Productos */
+        .product-card {
+            position: relative;
+            aspect-ratio: 4/5;
+            background: #151515;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-card:hover {
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+
+        .product-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+            z-index: 10;
+        }
+
+        .product-label {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            z-index: 20;
+        }
+
+        .img-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #111 25%, #181818 50%, #111 75%);
+            background-size: 200% 200%;
+            animation: gradientMove 5s infinite linear;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 200%; }
+        }
+        
+        .nav-wa-icon {
+            background: #25d366;
+            color: white;
+            padding: 8px;
+            border-radius: 4px;
+            transition: transform 0.3s ease;
+        }
+        .nav-wa-icon:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Navegación -->
+    <nav class="sticky top-0 z-50 bg-black/95 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white text-black font-black flex items-center justify-center text-xl italic flex-shrink-0">UP</div>
+                <div class="flex flex-col">
+                    <span class="font-black italic text-lg leading-none">URBAN PRINT</span>
+                    <span class="text-[7px] tracking-[0.3em] uppercase text-gray-500 font-bold">By Playerimagen</span>
+                </div>
+            </div>
+            
+            <!-- Menús Superiores -->
+            <div class="hidden md:flex gap-8 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                <a href="#inicio" class="hover:text-white transition">Inicio</a>
+                <a href="#catalogo" class="hover:text-white transition">Catálogo</a>
+                <a href="#tecnologia" class="hover:text-white transition">DTF & DTG Tech</a>
+                <a href="#nosotros" class="hover:text-white transition">Nosotros</a>
+                <a href="#contacto" class="hover:text-white transition">Contacto</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/525620700060" target="_blank" class="nav-wa-icon hidden sm:flex">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.136-.614.136-.182.273-.705.888-.864 1.069-.159.182-.318.204-.591.068-.273-.136-1.152-.425-2.193-1.355-.812-.723-1.358-1.617-1.517-1.891-.159-.273-.017-.42.12-.555.123-.122.273-.318.409-.477.136-.159.182-.273.273-.454.091-.182.045-.341-.023-.477-.068-.136-.614-1.477-.841-2.022-.221-.532-.443-.459-.614-.468-.159-.009-.341-.01-.523-.01s-.477.068-.727.341c-.25.273-.954.932-.954 2.272 0 1.341.977 2.636 1.114 2.818.136.182 1.921 2.934 4.653 4.114.65.28 1.157.447 1.551.572.653.208 1.248.179 1.718.109.524-.078 1.613-.659 1.841-1.295.227-.636.227-1.182.159-1.295-.068-.113-.25-.182-.523-.318z"/></svg>
+                </a>
+                <button class="bg-white text-black px-5 py-2 text-[10px] font-black uppercase hover:invert transition">Cotizar</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative pt-32 pb-24 flex flex-col items-center justify-center px-6 overflow-hidden">
+        <div class="text-center z-10 w-full max-w-6xl">
+            <span class="inline-block border border-white/20 px-4 py-1 text-[9px] font-bold tracking-[0.4em] uppercase mb-10 text-gray-400">
+                Premium DTF & DTG Printing Service
+            </span>
+            <h1 class="main-hero-title">
+                URBAN PRINT
+            </h1>
+            <p class="mt-8 text-gray-500 text-[10px] tracking-[0.5em] uppercase font-light">Especialistas en personalización textil de alta gama</p>
+        </div>
+        
+        <!-- Decoración de fondo -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[300px] bg-gradient-to-r from-transparent via-white/[0.03] to-transparent -rotate-12 pointer-events-none"></div>
+    </section>
+
+    <!-- Sección de Catálogo -->
+    <section id="catalogo" class="max-w-7xl mx-auto px-6 py-12">
+        <div class="mb-12 flex items-end justify-between border-b border-white/10 pb-6">
+            <div>
+                <h3 class="font-heading text-3xl italic uppercase">Catálogo</h3>
+                <p class="text-[10px] text-gray-500 tracking-widest uppercase">Selecciona tu prenda base</p>
+            </div>
+            <div class="hidden sm:block text-[9px] text-gray-600 uppercase tracking-widest">Desliza para ver más</div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Item 1 -->
+            <div class="product-card group">
+                <div class="img-placeholder">
+                    <span class="text-[10px] uppercase tracking-widest text-white/20"></span>
+                </div>
+                <div class="product-image-overlay"></div>
+                <div class="product-label">
+                    <h3 class="font-heading text-2xl italic">PLAYERAS</h3>
+                    <p class="text-[9px] tracking-widest text-gray-400 uppercase">Cotton / Dry-Fit / Oversize</p>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="product-card group">
+                <div class="img-placeholder">
+                    <span class="text-[10px] uppercase tracking-widest text-white/20"></span>
+                </div>
+                <div class="product-image-overlay"></div>
+                <div class="product-label">
+                    <h3 class="font-heading text-2xl italic">SUDADERAS</h3>
+                    <p class="text-[9px] tracking-widest text-gray-400 uppercase">Cuello Redondo / Felpa</p>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="product-card group">
+                <div class="img-placeholder">
+                    <span class="text-[10px] uppercase tracking-widest text-white/20"></span>
+                </div>
+                <div class="product-image-overlay"></div>
+                <div class="product-label">
+                    <h3 class="font-heading text-2xl italic">HOODIES</h3>
+                    <p class="text-[9px] tracking-widest text-gray-400 uppercase">Premium Blend / Canguro</p>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="product-card group">
+                <div class="img-placeholder">
+                    <span class="text-[10px] uppercase tracking-widest text-white/20"></span>
+                </div>
+                <div class="product-image-overlay"></div>
+                <div class="product-label">
+                    <h3 class="font-heading text-2xl italic">GORRAS</h3>
+                    <p class="text-[9px] tracking-widest text-gray-400 uppercase">Trucker / Snapback / Dad Hat</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tecnología DTF & DTG -->
+        <div id="tecnologia" class="mt-32 grid grid-cols-1 md:grid-cols-2 gap-12 items-center border-t border-white/5 pt-20">
+            <div>
+                <h4 class="font-heading text-4xl italic mb-6">TECNOLOGÍA <br> DE IMPRESIÓN</h4>
+                <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                    Dominamos las dos técnicas más avanzadas del mercado. El **DTF** permite una resistencia increíble y colores vibrantes en cualquier tejido, mientras que el **DTG** ofrece un acabado premium de alta definición directamente sobre las fibras de algodón.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <div class="bg-white/5 p-5 border border-white/10 rounded-sm flex-1 min-w-[150px]">
+                        <span class="block font-black text-white mb-2 uppercase text-[11px] tracking-tighter">DTF (Direct to Film)</span>
+                        <span class="text-[9px] text-gray-500 uppercase leading-tight">Sin límites de color. Perfecto para uniformes y prendas oscuras.</span>
+                    </div>
+                    <div class="bg-white/5 p-5 border border-white/10 rounded-sm flex-1 min-w-[150px]">
+                        <span class="block font-black text-white mb-2 uppercase text-[11px] tracking-tighter">DTG (Direct to Garment)</span>
+                        <span class="text-[9px] text-gray-500 uppercase leading-tight">Tacto imperceptible. Ideal para marcas de ropa de algodón.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-neutral-900 aspect-video flex items-center justify-center border border-white/10 italic text-white/20 text-[10px] tracking-widest rounded-sm">
+                [Video Proceso de Impresión]
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="py-24 border-t border-white/5 bg-black mt-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start gap-12">
+            <div class="max-w-xs">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-white text-black font-black flex items-center justify-center text-lg italic">UP</div>
+                    <span class="font-heading text-xl italic uppercase">URBAN PRINT</span>
+                </div>
+                <p class="text-gray-500 text-[10px] uppercase tracking-widest leading-loose">
+                    Calidad garantizada by Playerimagen.<br>
+                    Especialistas en volumen y piezas únicas.<br>
+                    Ciudad de México, MX.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-16">
+                <div>
+                    <h5 class="text-white text-[10px] font-black uppercase tracking-tighter mb-6">Navegación</h5>
+                    <ul class="text-gray-500 text-[9px] uppercase tracking-[0.2em] space-y-3">
+                        <li><a href="#inicio" class="hover:text-white transition">Inicio</a></li>
+                        <li><a href="#catalogo" class="hover:text-white transition">Productos</a></li>
+                        <li><a href="#tecnologia" class="hover:text-white transition">Tecnología</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white text-[10px] font-black uppercase tracking-tighter mb-6">Contacto</h5>
+                    <ul class="text-gray-500 text-[9px] uppercase tracking-[0.2em] space-y-3">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-[#25d366] rounded-full"></span>
+                            56 2070 0060
+                        </li>
+                        <li>hola@urbanprint.mx</li>
+                        <li>@urbanprintmx</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-20 pt-8 border-t border-white/5 text-center">
+            <span class="text-[8px] text-gray-700 uppercase tracking-[0.4em]">© 2024 Urban Print - All Rights Reserved</span>
+        </div>
+    </footer>
+
+</body>
+</html>

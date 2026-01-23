@@ -3,263 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Urban Print | DTF & DTG Experts</title>
+    <title>Urban Print MX | Catálogo Inteligente</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        :root { --carbon-black: #0a0a0a; }
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background-color: var(--carbon-black); 
-            color: #fff; 
-            margin: 0;
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
-        .font-heading { font-family: 'Archivo Black', sans-serif; }
-        
-        /* Título Principal en una sola línea */
-        .main-hero-title {
-            font-family: 'Archivo Black', sans-serif;
-            font-style: italic;
-            font-size: clamp(2.2rem, 9vw, 6.5rem);
-            line-height: 1;
-            letter-spacing: -0.04em;
-            text-transform: uppercase;
-            white-space: nowrap;
-            margin: 0;
-        }
-
-        /* Estilos de los Recuadros de Productos */
-        .product-card {
-            position: relative;
-            aspect-ratio: 4/5;
-            background: #151515;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.05);
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .product-card:hover {
-            border-color: rgba(255,255,255,0.2);
-            transform: translateY(-5px);
-        }
-
-        .product-image-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
-            z-index: 10;
-        }
-
-        .product-label {
-            position: absolute;
-            bottom: 24px;
-            left: 24px;
-            z-index: 20;
-        }
-
-        .img-placeholder {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(45deg, #111 25%, #181818 50%, #111 75%);
-            background-size: 200% 200%;
-            animation: gradientMove 5s infinite linear;
-        }
-
-        @keyframes gradientMove {
-            0% { background-position: 0% 0%; }
-            100% { background-position: 200% 200%; }
-        }
-        
-        .nav-wa-icon {
-            background: #25d366;
-            color: white;
-            padding: 8px;
-            border-radius: 4px;
-            transition: transform 0.3s ease;
-        }
-        .nav-wa-icon:hover {
-            transform: scale(1.1);
-        }
+        @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap');
+        :root { --azul-electrico: #0046ff; --gris-logo: #333333; --gris-suave: #999999; }
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #000; margin: 0; scroll-behavior: smooth; }
+        .font-heavy { font-family: 'Archivo Black', sans-serif; text-transform: uppercase; }
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content { display: none; position: absolute; background-color: #ffffff; min-width: 180px; box-shadow: 0px 8px 16px rgba(0,0,0,0.1); z-index: 100; border: 1px solid #eee; top: 100%; left: 0; }
+        .dropdown:hover .dropdown-content { display: block; }
+        .dropdown-content a { color: black; padding: 12px 16px; text-decoration: none; display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+        .dropdown-content a:hover { background-color: #f1f1f1; color: var(--azul-electrico); }
+        .carbon-fiber { background: linear-gradient(27deg, #151515 5px, transparent 5px) 0 5px, linear-gradient(207deg, #151515 5px, transparent 5px) 10px 0, linear-gradient(27deg, #222 5px, transparent 5px) 0 10px, linear-gradient(207deg, #202020 5px, transparent 5px) 10px 5px, linear-gradient(90deg, #1b1b1b 10px, transparent 10px), linear-gradient(#1d1d1d 25%, #1a1a1a 25%, #1a1a1a 50%, transparent 50%, transparent 75%, #242424 75%, #242424); background-color: #131313; background-size: 20px 20px; }
+        .logo-box { width: 48px; height: 40px; background-color: var(--gris-logo); display: flex; align-items: center; justify-content: center; gap: 2px; border-radius: 2px; }
+        .logo-u { font-size: 18px; color: white; font-weight: 900; align-self: flex-end; margin-bottom: 4px; }
+        .logo-p { font-size: 18px; color: white; font-weight: 900; align-self: flex-start; margin-top: 4px; }
+        .image-card { background-color: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        .image-card:hover { border-color: var(--azul-electrico); transform: translateY(-5px); }
+        .img-container { width: 100%; overflow: hidden; background: #1a1a1a; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; }
+        .prenda-titulo { font-family: 'Archivo Black', sans-serif; font-size: 1.4rem; color: #fff; letter-spacing: -0.05em; }
+        .costo-main { font-family: 'Archivo Black', sans-serif; color: var(--azul-electrico); font-size: 1.2rem; }
+        .leyenda-secundaria { font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: 0.1em; }
+        .ai-panel { background: linear-gradient(135deg, #1a1a1a 0%, #000 100%); border: 1px solid #0046ff; box-shadow: 0 0 20px rgba(0, 70, 255, 0.2); }
+        .loader { border: 2px solid #333; border-top: 2px solid #0046ff; border-radius: 50%; width: 16px; height: 16px; animation: spin 1s linear infinite; display: inline-block; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
-
-    <!-- Barra de Navegación -->
-    <nav class="sticky top-0 z-50 bg-black/95 backdrop-blur-md border-b border-white/5">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <nav class="sticky top-0 z-50 bg-white/95 border-b border-gray-100 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-white text-black font-black flex items-center justify-center text-xl italic flex-shrink-0">UP</div>
-                <div class="flex flex-col">
-                    <span class="font-black italic text-lg leading-none">URBAN PRINT</span>
-                    <span class="text-[7px] tracking-[0.3em] uppercase text-gray-500 font-bold">By Playerimagen</span>
+                <div class="logo-box"><span class="logo-u font-heavy">U</span><span class="logo-p font-heavy">P</span></div>
+                <span class="font-heavy text-sm tracking-tighter text-black">URBAN PRINT MX</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <div class="dropdown text-black">
+                    <button class="font-heavy text-[10px] tracking-widest flex items-center gap-1 hover:text-blue-600">PRODUCTOS <i data-lucide="chevron-down" class="w-3 h-3"></i></button>
+                    <div class="dropdown-content"><a href="#basicos">BÁSICOS</a><a href="#dtf">REFERENCIAS DTF</a><a href="#gorras">GORRAS</a></div>
                 </div>
+                <a href="#ai-tool" class="font-heavy text-[10px] tracking-widest text-blue-600 flex items-center gap-1">DISEÑO IA ✨</a>
             </div>
-            
-            <!-- Menús Superiores -->
-            <div class="hidden md:flex gap-8 text-[10px] font-bold uppercase tracking-widest text-gray-400">
-                <a href="#inicio" class="hover:text-white transition">Inicio</a>
-                <a href="#catalogo" class="hover:text-white transition">Catálogo</a>
-                <a href="#tecnologia" class="hover:text-white transition">DTF & DTG Tech</a>
-                <a href="#nosotros" class="hover:text-white transition">Nosotros</a>
-                <a href="#contacto" class="hover:text-white transition">Contacto</a>
-            </div>
-
-            <div class="flex items-center gap-3">
-                <a href="https://wa.me/525620700060" target="_blank" class="nav-wa-icon hidden sm:flex">
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.136-.614.136-.182.273-.705.888-.864 1.069-.159.182-.318.204-.591.068-.273-.136-1.152-.425-2.193-1.355-.812-.723-1.358-1.617-1.517-1.891-.159-.273-.017-.42.12-.555.123-.122.273-.318.409-.477.136-.159.182-.273.273-.454.091-.182.045-.341-.023-.477-.068-.136-.614-1.477-.841-2.022-.221-.532-.443-.459-.614-.468-.159-.009-.341-.01-.523-.01s-.477.068-.727.341c-.25.273-.954.932-.954 2.272 0 1.341.977 2.636 1.114 2.818.136.182 1.921 2.934 4.653 4.114.65.28 1.157.447 1.551.572.653.208 1.248.179 1.718.109.524-.078 1.613-.659 1.841-1.295.227-.636.227-1.182.159-1.295-.068-.113-.25-.182-.523-.318z"/></svg>
-                </a>
-                <button class="bg-white text-black px-5 py-2 text-[10px] font-black uppercase hover:invert transition">Cotizar</button>
-            </div>
+            <a href="#" onclick="toggleCart()" class="relative bg-black text-white px-4 py-2 font-heavy text-[9px] tracking-widest hover:bg-blue-600 transition">CARRITO <span id="cart-count" class="absolute -top-2 -right-2 bg-blue-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px]">0</span></a>
         </div>
     </nav>
-
-    <!-- Hero Section -->
-    <section id="inicio" class="relative pt-32 pb-24 flex flex-col items-center justify-center px-6 overflow-hidden">
-        <div class="text-center z-10 w-full max-w-6xl">
-            <span class="inline-block border border-white/20 px-4 py-1 text-[9px] font-bold tracking-[0.4em] uppercase mb-10 text-gray-400">
-                Premium DTF & DTG Printing Service
-            </span>
-            <h1 class="main-hero-title">
-                URBAN PRINT
-            </h1>
-            <p class="mt-8 text-gray-500 text-[10px] tracking-[0.5em] uppercase font-light">Especialistas en personalización textil de alta gama</p>
-        </div>
-        
-        <!-- Decoración de fondo -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[300px] bg-gradient-to-r from-transparent via-white/[0.03] to-transparent -rotate-12 pointer-events-none"></div>
-    </section>
-
-    <!-- Sección de Catálogo -->
-    <section id="catalogo" class="max-w-7xl mx-auto px-6 py-12">
-        <div class="mb-12 flex items-end justify-between border-b border-white/10 pb-6">
-            <div>
-                <h3 class="font-heading text-3xl italic uppercase">Catálogo</h3>
-                <p class="text-[10px] text-gray-500 tracking-widest uppercase">Selecciona tu prenda base</p>
-            </div>
-            <div class="hidden sm:block text-[9px] text-gray-600 uppercase tracking-widest">Desliza para ver más</div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            <!-- Item 1 -->
-            <div class="product-card group">
-                <div class="img-placeholder">
-                    <span class="text-[10px] uppercase tracking-widest text-white/20"></span>
-                </div>
-                <div class="product-image-overlay"></div>
-                <div class="product-label">
-                    <h3 class="font-heading text-2xl italic">PLAYERAS</h3>
-                    <p class="text-[9px] tracking-widest text-gray-400 uppercase">Cotton / Dry-Fit / Oversize</p>
-                </div>
-            </div>
-
-            <!-- Item 2 -->
-            <div class="product-card group">
-                <div class="img-placeholder">
-                    <span class="text-[10px] uppercase tracking-widest text-white/20"></span>
-                </div>
-                <div class="product-image-overlay"></div>
-                <div class="product-label">
-                    <h3 class="font-heading text-2xl italic">SUDADERAS</h3>
-                    <p class="text-[9px] tracking-widest text-gray-400 uppercase">Cuello Redondo / Felpa</p>
-                </div>
-            </div>
-
-            <!-- Item 3 -->
-            <div class="product-card group">
-                <div class="img-placeholder">
-                    <span class="text-[10px] uppercase tracking-widest text-white/20"></span>
-                </div>
-                <div class="product-image-overlay"></div>
-                <div class="product-label">
-                    <h3 class="font-heading text-2xl italic">HOODIES</h3>
-                    <p class="text-[9px] tracking-widest text-gray-400 uppercase">Premium Blend / Canguro</p>
-                </div>
-            </div>
-
-            <!-- Item 4 -->
-            <div class="product-card group">
-                <div class="img-placeholder">
-                    <span class="text-[10px] uppercase tracking-widest text-white/20"></span>
-                </div>
-                <div class="product-image-overlay"></div>
-                <div class="product-label">
-                    <h3 class="font-heading text-2xl italic">GORRAS</h3>
-                    <p class="text-[9px] tracking-widest text-gray-400 uppercase">Trucker / Snapback / Dad Hat</p>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Tecnología DTF & DTG -->
-        <div id="tecnologia" class="mt-32 grid grid-cols-1 md:grid-cols-2 gap-12 items-center border-t border-white/5 pt-20">
-            <div>
-                <h4 class="font-heading text-4xl italic mb-6">TECNOLOGÍA <br> DE IMPRESIÓN</h4>
-                <p class="text-gray-400 text-sm leading-relaxed mb-8">
-                    Dominamos las dos técnicas más avanzadas del mercado. El **DTF** permite una resistencia increíble y colores vibrantes en cualquier tejido, mientras que el **DTG** ofrece un acabado premium de alta definición directamente sobre las fibras de algodón.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <div class="bg-white/5 p-5 border border-white/10 rounded-sm flex-1 min-w-[150px]">
-                        <span class="block font-black text-white mb-2 uppercase text-[11px] tracking-tighter">DTF (Direct to Film)</span>
-                        <span class="text-[9px] text-gray-500 uppercase leading-tight">Sin límites de color. Perfecto para uniformes y prendas oscuras.</span>
+    <header class="py-16 text-center">
+        <h1 class="text-4xl md:text-6xl font-heavy tracking-tighter mb-1">CATÁLOGO <span class="text-gray-400">URBAN</span></h1>
+        <p class="text-[10px] font-bold text-gray-400 tracking-[0.4em]">STREETWEAR & CUSTOM</p>
+    </header>
+    <main class="carbon-fiber py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div id="ai-tool" class="ai-panel p-8 rounded-xl mb-20">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <div class="w-full md:w-1/2">
+                        <h2 class="text-white font-heavy text-xl mb-4">GENERADOR DE CONCEPTOS ✨</h2>
+                        <p class="text-gray-400 text-xs mb-6 uppercase tracking-widest">¿No sabes qué imprimir? Cuéntanos tu idea y nuestra IA sugerirá el mejor estilo.</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="ai-input" placeholder="Ej: Marca de skate cyberpunk..." class="bg-black/50 border border-zinc-700 text-white p-3 rounded-sm flex-1 text-sm outline-none focus:border-blue-600">
+                            <button onclick="generateIdeas()" id="ai-btn" class="bg-blue-600 text-white px-6 py-3 font-heavy text-[10px] tracking-widest hover:bg-blue-700 transition flex items-center gap-2">INSPIRARME ✨</button>
+                        </div>
                     </div>
-                    <div class="bg-white/5 p-5 border border-white/10 rounded-sm flex-1 min-w-[150px]">
-                        <span class="block font-black text-white mb-2 uppercase text-[11px] tracking-tighter">DTG (Direct to Garment)</span>
-                        <span class="text-[9px] text-gray-500 uppercase leading-tight">Tacto imperceptible. Ideal para marcas de ropa de algodón.</span>
+                    <div class="w-full md:w-1/2 bg-black/40 p-6 border border-white/5 min-h-[150px] flex items-center justify-center"><p id="ai-output" class="text-gray-300 text-sm italic leading-relaxed text-center">Tu inspiración aparecerá aquí...</p></div>
+                </div>
+            </div>
+            <div id="basicos" class="mb-20">
+                <h2 class="text-white font-heavy text-xs mb-8 border-l-4 border-blue-600 pl-4 tracking-widest">LÍNEA ESSENTIALS</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="image-card p-5 text-center">
+                        <div class="img-container aspect-[4/5] mb-4"><img src="Playera.jpeg" alt="Playera" onerror="this.src='https://via.placeholder.com/500x625?text=Playera.jpeg'"></div>
+                        <h3 class="prenda-titulo">PLAYERA</h3>
+                        <p class="costo-main">$185.00</p>
+                        <button onclick="addToCart('Playera', 185)" class="mt-4 w-full border border-blue-600 text-blue-600 py-2 font-heavy text-[9px] tracking-widest hover:bg-blue-600 hover:text-white transition">AGREGAR AL PEDIDO</button>
+                    </div>
+                    <div class="image-card p-5 text-center">
+                        <div class="img-container aspect-[4/5] mb-4"><img src="Sudadera.jpeg" alt="Sudadera" onerror="this.src='https://via.placeholder.com/500x625?text=Sudadera.jpeg'"></div>
+                        <h3 class="prenda-titulo">SUDADERA</h3>
+                        <p class="costo-main">$350.00</p>
+                        <button onclick="addToCart('Sudadera', 350)" class="mt-4 w-full border border-blue-600 text-blue-600 py-2 font-heavy text-[9px] tracking-widest hover:bg-blue-600 hover:text-white transition">AGREGAR AL PEDIDO</button>
+                    </div>
+                    <div class="image-card p-5 text-center">
+                        <div class="img-container aspect-[4/5] mb-4"><img src="Hoodie.jpeg" alt="Hoodie" onerror="this.src='https://via.placeholder.com/500x625?text=Hoodie.jpeg'"></div>
+                        <h3 class="prenda-titulo">HOODIE</h3>
+                        <p class="costo-main">$420.00</p>
+                        <button onclick="addToCart('Hoodie', 420)" class="mt-4 w-full border border-blue-600 text-blue-600 py-2 font-heavy text-[9px] tracking-widest hover:bg-blue-600 hover:text-white transition">AGREGAR AL PEDIDO</button>
                     </div>
                 </div>
             </div>
-            <div class="bg-neutral-900 aspect-video flex items-center justify-center border border-white/10 italic text-white/20 text-[10px] tracking-widest rounded-sm">
-                [Video Proceso de Impresión]
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="contacto" class="py-24 border-t border-white/5 bg-black mt-20">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start gap-12">
-            <div class="max-w-xs">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-8 h-8 bg-white text-black font-black flex items-center justify-center text-lg italic">UP</div>
-                    <span class="font-heading text-xl italic uppercase">URBAN PRINT</span>
-                </div>
-                <p class="text-gray-500 text-[10px] uppercase tracking-widest leading-loose">
-                    Calidad garantizada by Playerimagen.<br>
-                    Especialistas en volumen y piezas únicas.<br>
-                    Ciudad de México, MX.
-                </p>
-            </div>
-            <div class="grid grid-cols-2 gap-16">
-                <div>
-                    <h5 class="text-white text-[10px] font-black uppercase tracking-tighter mb-6">Navegación</h5>
-                    <ul class="text-gray-500 text-[9px] uppercase tracking-[0.2em] space-y-3">
-                        <li><a href="#inicio" class="hover:text-white transition">Inicio</a></li>
-                        <li><a href="#catalogo" class="hover:text-white transition">Productos</a></li>
-                        <li><a href="#tecnologia" class="hover:text-white transition">Tecnología</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h5 class="text-white text-[10px] font-black uppercase tracking-tighter mb-6">Contacto</h5>
-                    <ul class="text-gray-500 text-[9px] uppercase tracking-[0.2em] space-y-3">
-                        <li class="flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 bg-[#25d366] rounded-full"></span>
-                            56 2070 0060
-                        </li>
-                        <li>hola@urbanprint.mx</li>
-                        <li>@urbanprintmx</li>
-                    </ul>
+            <div id="dtf" class="mb-20">
+                <h2 class="text-white font-heavy text-xs mb-8 border-l-4 border-blue-600 pl-4 tracking-widest">MUESTRAS DE ESTAMPADO</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="image-card p-5 text-center"><div class="img-container aspect-[4/5] mb-4"><img src="Playera DTF.jpeg" alt="Playera DTF" onerror="this.src='https://via.placeholder.com/500x625?text=Playera+DTF.jpeg'"></div><h3 class="prenda-titulo">PLAYERA DTF</h3><p class="text-blue-500 text-[9px] font-black mt-2 uppercase">ESTAMPADO DTF / DTG</p></div>
+                    <div class="image-card p-5 text-center"><div class="img-container aspect-[4/5] mb-4"><img src="Sudadera DTF.jpeg" alt="Sudadera DTF" onerror="this.src='https://via.placeholder.com/500x625?text=Sudadera+DTF.jpeg'"></div><h3 class="prenda-titulo">SUDADERA DTF</h3><p class="text-blue-500 text-[9px] font-black mt-2 uppercase">ESTAMPADO DTF / DTG</p></div>
+                    <div class="image-card p-5 text-center"><div class="img-container aspect-[4/5] mb-4"><img src="Hoodie DTF.jpeg" alt="Hoodie DTF" onerror="this.src='https://via.placeholder.com/500x625?text=Hoodie+DTF.jpeg'"></div><h3 class="prenda-titulo">HOODIE DTF</h3><p class="text-blue-500 text-[9px] font-black mt-2 uppercase">ESTAMPADO DTF / DTG</p></div>
                 </div>
             </div>
+            <div id="gorras" class="image-card p-8 flex flex-col md:flex-row items-center gap-10">
+                <div class="w-full md:w-1/2 h-80"><img src="Gorras.jpg" class="w-full h-full object-cover rounded-sm" alt="Gorras" onerror="this.src='https://via.placeholder.com/800x600?text=Gorras.jpg'"></div>
+                <div class="w-full md:w-1/2 text-center md:text-left"><h2 class="prenda-titulo text-3xl mb-2 text-white uppercase">GORRA TRUCKER</h2><p class="costo-main text-2xl mb-4">$145.00</p><button onclick="addToCart('Gorra Trucker', 145)" class="bg-blue-600 text-white px-8 py-3 font-heavy text-[10px] tracking-widest hover:bg-blue-700 transition">AGREGAR AL PEDIDO</button></div>
+            </div>
         </div>
-        <div class="max-w-7xl mx-auto px-6 mt-20 pt-8 border-t border-white/5 text-center">
-            <span class="text-[8px] text-gray-700 uppercase tracking-[0.4em]">© 2024 Urban Print - All Rights Reserved</span>
-        </div>
-    </footer>
-
+    </main>
+    <div id="cart-modal" class="fixed inset-0 bg-black/90 z-[100] hidden flex items-center justify-center p-6"><div class="bg-white max-w-lg w-full p-8 rounded-sm relative max-h-[90vh] overflow-y-auto"><button onclick="toggleCart()" class="absolute top-4 right-4 text-black"><i data-lucide="x"></i></button><h2 class="font-heavy text-2xl mb-6">TU PEDIDO</h2><div id="cart-items" class="space-y-4 mb-8"></div><div class="border-t pt-4 mb-6"><div class="flex justify-between font-heavy"><span>TOTAL ESTIMADO:</span><span id="cart-total" class="text-blue-600">$0.00</span></div></div><div class="bg-gray-50 p-4 mb-6 border-l-4 border-blue-600"><p class="text-[10px] font-bold text-gray-400 mb-2 uppercase text-black">Asistente IA ✨</p><button onclick="generateAIQuote()" id="quote-btn" class="w-full bg-zinc-900 text-white py-3 font-heavy text-[9px] tracking-widest hover:bg-black transition mb-2 uppercase">GENERAR MENSAJE ✨</button><div id="ai-quote-box" class="hidden text-[11px] text-gray-700 italic border border-gray-200 p-3 bg-white">Generando mensaje...</div></div><button onclick="sendToWhatsApp()" id="wa-final-btn" class="hidden w-full bg-[#25D366] text-white py-4 font-heavy text-[11px] tracking-widest hover:opacity-90 transition uppercase">ENVIAR A WHATSAPP</button></div></div>
+    <footer class="bg-black text-white py-16 text-center border-t border-zinc-800"><p class="font-heavy text-[9px] tracking-[0.6em] opacity-40 uppercase">URBAN PRINT MX © 2024</p></footer>
+    <script>
+        lucide.createIcons();
+        const apiKey = ""; 
+        let cart = [];
+        let aiGeneratedMessage = "";
+        function addToCart(n, p) { cart.push({ name: n, price: p }); updateCartUI(); }
+        function updateCartUI() { document.getElementById('cart-count').innerText = cart.length; const itemsContainer = document.getElementById('cart-items'); const totalEl = document.getElementById('cart-total'); itemsContainer.innerHTML = cart.map((item, index) => '<div class="flex justify-between items-center text-sm font-black text-black"><span>'+item.name+'</span><div class="flex items-center gap-4"><span>$'+item.price+'</span><button onclick="removeItem('+index+')" class="text-red-500">Eliminar</button></div></div>').join(''); const total = cart.reduce((sum, item) => sum + item.price, 0); totalEl.innerText = '$' + total.toFixed(2); }
+        function removeItem(i) { cart.splice(i, 1); updateCartUI(); }
+        function toggleCart() { document.getElementById('cart-modal').classList.toggle('hidden'); }
+        async function callGemini(p) { const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=' + apiKey; const payload = { contents: [{ parts: [{ text: p }] }], systemInstruction: { parts: [{ text: "Asistente experto de Urban Print MX. Estilo callejero profesional. Conciso." }] } }; for (let i = 0; i < 5; i++) { try { const r = await fetch(url, { method: 'POST', body: JSON.stringify(payload) }); const d = await r.json(); return d.candidates?.[0]?.content?.parts?.[0]?.text; } catch (e) { await new Promise(r => setTimeout(r, Math.pow(2, i) * 1000)); } } return "Error."; }
+        async function generateIdeas() { const i = document.getElementById('ai-input').value; const o = document.getElementById('ai-output'); if (!i) return; o.innerText = 'Cargando...'; const result = await callGemini('Idea: ' + i + '. Sugiere color, impresión y estilo. Máximo 2 líneas.'); o.innerText = result; }
+        async function generateAIQuote() { const b = document.getElementById('ai-quote-box'); if (cart.length === 0) return; b.classList.remove('hidden'); b.innerText = 'Cargando mensaje...'; const itemsStr = cart.map(i => i.name).join(', '); aiGeneratedMessage = await callGemini('Mensaje para cliente que pide: ' + itemsStr + '. Corto y profesional.'); b.innerText = aiGeneratedMessage; document.getElementById('wa-final-btn').classList.remove('hidden'); }
+        function sendToWhatsApp() { window.open('https://wa.me/tu-numero-aqui?text=' + encodeURIComponent(aiGeneratedMessage), '_blank'); }
+    </script>
 </body>
 </html>

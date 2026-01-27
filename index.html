@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Print MX | Catálogo Inteligente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap');
+        :root { --azul-electrico: #0046ff; --gris-logo: #333333; }
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #000; scroll-behavior: smooth; }
+        .font-heavy { font-family: 'Archivo Black', sans-serif; text-transform: uppercase; }
+        .carbon-fiber { 
+            background: linear-gradient(27deg, #151515 5px, transparent 5px) 0 5px, 
+                        linear-gradient(207deg, #151515 5px, transparent 5px) 10px 0, 
+                        linear-gradient(27deg, #222 5px, transparent 5px) 0 10px, 
+                        linear-gradient(207deg, #202020 5px, transparent 5px) 10px 5px, 
+                        linear-gradient(90deg, #1b1b1b 10px, transparent 10px), 
+                        linear-gradient(#1d1d1d 25%, #1a1a1a 25%, #1a1a1a 50%, transparent 50%, transparent 75%, #242424 75%, #242424); 
+            background-color: #131313; background-size: 20px 20px; 
+        }
+        .image-card { background-color: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        .image-card:hover { border-color: var(--azul-electrico); transform: translateY(-5px); }
+        .ai-panel { border: 1px solid #0046ff; box-shadow: 0 0 20px rgba(0, 70, 255, 0.2); background: #000; }
+        .logo-box { width: 48px; height: 40px; background-color: var(--gris-logo); display: flex; align-items: center; justify-content: center; border-radius: 2px; }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="sticky top-0 z-50 bg-white/95 border-b border-gray-100 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="logo-box">
+                    <span class="text-white font-heavy text-lg leading-none mt-1">U</span>
+                    <span class="text-white font-heavy text-lg leading-none mb-1">P</span>
+                </div>
+                <span class="font-heavy text-sm tracking-tighter">URBAN PRINT MX</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#ai-tool" class="hidden md:flex font-heavy text-[10px] tracking-widest text-blue-600 items-center gap-1">DISEÑO IA ✨</a>
+                <button onclick="toggleCart()" class="relative bg-black text-white px-5 py-2 font-heavy text-[10px] tracking-widest hover:bg-blue-600 transition">
+                    CARRITO <span id="cart-count" class="ml-2 bg-blue-600 px-2 py-0.5 rounded text-[9px]">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="py-16 text-center bg-white">
+        <h1 class="text-5xl md:text-7xl font-heavy tracking-tighter mb-2">CATÁLOGO <span class="text-gray-300">URBAN</span></h1>
+        <p class="text-[10px] font-bold text-gray-500 tracking-[0.5em] uppercase">Streetwear & Custom Solutions</p>
+    </header>
+
+    <main class="carbon-fiber py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            
+            <!-- Herramienta IA -->
+            <div id="ai-tool" class="ai-panel p-8 rounded-xl mb-20 overflow-hidden relative">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <div class="w-full md:w-1/2 z-10">
+                        <h2 class="text-white font-heavy text-xl mb-4 text-blue-500">ASISTENTE CREATIVO IA ✨</h2>
+                        <p class="text-gray-400 text-xs mb-6 uppercase tracking-widest leading-relaxed">Describe tu idea (estilo, colores, temática) y nuestra IA generará una recomendación profesional de estampado.</p>
+                        <div class="flex flex-col gap-3">
+                            <input type="text" id="ai-input" placeholder="Ej: Diseño de anime cyberpunk en neón..." class="bg-zinc-900 border border-zinc-700 text-white p-4 rounded-lg text-sm outline-none focus:border-blue-600">
+                            <button onclick="generateIdeas()" id="ai-btn" class="bg-blue-600 text-white py-4 font-heavy text-[10px] tracking-widest hover:bg-blue-700 transition">GENERAR CONCEPTO ✨</button>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 bg-zinc-900/50 p-6 border border-white/5 min-h-[180px] flex items-center justify-center rounded-lg">
+                        <p id="ai-output" class="text-gray-300 text-sm italic leading-relaxed text-center">Tu inspiración aparecerá aquí...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Catálogo de Productos -->
+            <div id="productos" class="mb-20">
+                <h2 class="text-white font-heavy text-xs mb-10 border-l-4 border-blue-600 pl-4 tracking-widest uppercase">Línea Essentials (Playeras, Sudaderas, Hoodies)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Playera -->
+                    <div class="image-card p-6 text-center rounded-lg">
+                        <div class="aspect-[4/5] mb-6 bg-zinc-900 rounded overflow-hidden">
+                            <img src="Playera.jpeg" alt="Playera" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/111/fff?text=PLAYERA'">
+                        </div>
+                        <h3 class="font-heavy text-xl text-white mb-2">PLAYERA</h3>
+                        <p class="font-heavy text-blue-500 text-lg mb-4">$185.00</p>
+                        <button onclick="addToCart('Playera', 185)" class="w-full border border-blue-600 text-blue-600 py-3 font-heavy text-[10px] tracking-widest hover:bg-blue-600 hover:text-white transition">AGREGAR AL PEDIDO</button>
+                    </div>
+
+                    <!-- Sudadera -->
+                    <div class="image-card p-6 text-center rounded-lg">
+                        <div class="aspect-[4/5] mb-6 bg-zinc-900 rounded overflow-hidden">
+                            <img src="Sudadera.jpeg" alt="Sudadera" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/111/fff?text=SUDADERA'">
+                        </div>
+                        <h3 class="font-heavy text-xl text-white mb-2">SUDADERA</h3>
+                        <p class="font-heavy text-blue-500 text-lg mb-4">$350.00</p>
+                        <button onclick="addToCart('Sudadera', 350)" class="w-full border border-blue-600 text-blue-600 py-3 font-heavy text-[10px] tracking-widest hover:bg-blue-600 hover:text-white transition">AGREGAR AL PEDIDO</button>
+                    </div>
+
+                    <!-- Hoodie -->
+                    <div class="image-card p-6 text-center rounded-lg">
+                        <div class="aspect-[4/5] mb-6 bg-zinc-900 rounded overflow-hidden">
+                            <img src="Hoodie.jpeg" alt="Hoodie" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/111/fff?text=HOODIE'">
+                        </div>
+                        <h3 class="font-heavy text-xl text-white mb-2">HOODIE</h3>
+                        <p class="font-heavy text-blue-500 text-lg mb-4">$420.00</p>
+                        <button onclick="addToCart('Hoodie', 420)" class="w-full border border-blue-600 text-blue-600 py-3 font-heavy text-[10px] tracking-widest hover:bg-blue-600 hover:text-white transition">AGREGAR AL PEDIDO</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gorras -->
+            <div id="gorras" class="image-card p-8 flex flex-col md:flex-row items-center gap-10 rounded-xl">
+                <div class="w-full md:w-1/2 h-80 bg-zinc-900 rounded overflow-hidden">
+                    <img src="Gorras.jpg" class="w-full h-full object-cover" alt="Gorras" onerror="this.src='https://placehold.co/800x600/111/fff?text=GORRAS+TRUCKER'">
+                </div>
+                <div class="w-full md:w-1/2 text-center md:text-left">
+                    <h2 class="font-heavy text-3xl mb-2 text-white">GORRA TRUCKER</h2>
+                    <p class="font-heavy text-blue-500 text-2xl mb-6">$145.00</p>
+                    <button onclick="addToCart('Gorra Trucker', 145)" class="bg-blue-600 text-white px-10 py-4 font-heavy text-[11px] tracking-widest hover:bg-blue-700 transition">AGREGAR AL PEDIDO</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Carrito -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/95 z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-white max-w-lg w-full p-8 rounded-lg relative max-h-[90vh] overflow-y-auto">
+            <button onclick="toggleCart()" class="absolute top-4 right-4 text-black"><i data-lucide="x"></i></button>
+            <h2 class="font-heavy text-2xl mb-8 border-b-2 border-black pb-2">TU PEDIDO</h2>
+            
+            <div id="cart-items" class="space-y-4 mb-8">
+                <!-- Items se cargan aquí -->
+            </div>
+
+            <div class="border-t-2 border-black pt-4 mb-8">
+                <div class="flex justify-between font-heavy text-xl">
+                    <span>TOTAL:</span>
+                    <span id="cart-total" class="text-blue-600">$0.00</span>
+                </div>
+            </div>
+
+            <div class="bg-zinc-100 p-5 rounded-lg mb-6">
+                <p class="text-[10px] font-black text-blue-600 mb-3 tracking-widest">ASISTENTE IA DE COMPRA ✨</p>
+                <button onclick="generateAIQuote()" id="quote-btn" class="w-full bg-black text-white py-3 font-heavy text-[9px] tracking-widest hover:bg-zinc-800 transition mb-3">PERSONALIZAR MI MENSAJE ✨</button>
+                <div id="ai-quote-box" class="hidden text-xs text-zinc-700 italic border border-zinc-300 p-4 bg-white rounded leading-relaxed">
+                    Analizando pedido...
+                </div>
+            </div>
+
+            <button onclick="sendToWhatsApp()" id="wa-final-btn" class="hidden w-full bg-[#25D366] text-white py-4 font-heavy text-[12px] tracking-widest hover:opacity-90 transition items-center justify-center gap-2">
+                CONTINUAR A WHATSAPP <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <footer class="bg-black text-white py-12 text-center">
+        <p class="font-heavy text-[9px] tracking-[0.5em] opacity-30">URBAN PRINT MX © 2024 - STREETWEAR CULTURE</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        const apiKey = ""; // La clave se inyecta automáticamente en el entorno
+        let cart = [];
+        let aiGeneratedMessage = "";
+
+        // Carrito
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            // Feedback visual simple
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "¡AGREGADO!";
+            btn.classList.add('bg-blue-600', 'text-white');
+            setTimeout(() => {
+                btn.innerText = originalText;
+                if(btn.tagName === 'BUTTON' && btn.classList.contains('border')) {
+                    btn.classList.remove('bg-blue-600', 'text-white');
+                }
+            }, 1000);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const itemsContainer = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p class="text-center text-zinc-400 py-10 uppercase font-bold text-xs">El carrito está vacío</p>';
+                document.getElementById('wa-final-btn').classList.add('hidden');
+            } else {
+                itemsContainer.innerHTML = cart.map((item, index) => `
+                    <div class="flex justify-between items-center py-2 border-b border-zinc-100">
+                        <div>
+                            <p class="font-heavy text-sm">${item.name}</p>
+                            <p class="text-blue-600 font-bold text-xs">$${item.price}</p>
+                        </div>
+                        <button onclick="removeItem(${index})" class="text-red-500 hover:bg-red-50 p-2 rounded"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                `).join('');
+                lucide.createIcons();
+            }
+            
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            totalEl.innerText = '$' + total.toFixed(2);
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-modal').classList.toggle('hidden');
+        }
+
+        // Integración IA con Gemini
+        async function callGemini(prompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: "Eres el experto creativo de Urban Print MX. Tu tono es urbano, profesional y directo. Ayudas a clientes a concretar sus ideas de impresión en playeras y sudaderas." }] }
+            };
+
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "No pude generar una respuesta.";
+                } catch (e) {
+                    await new Promise(r => setTimeout(r, Math.pow(2, i) * 1000));
+                }
+            }
+            return "Lo siento, el servicio de IA no está disponible ahora.";
+        }
+
+        async function generateIdeas() {
+            const input = document.getElementById('ai-input').value;
+            const output = document.getElementById('ai-output');
+            if (!input) return;
+
+            output.innerHTML = '<div class="flex flex-col items-center gap-2"><div class="w-5 h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div><span class="text-[10px] uppercase font-bold tracking-widest">Cocinando ideas...</span></div>';
+            
+            const result = await callGemini(`El cliente tiene esta idea: "${input}". Sugiere brevemente el tipo de prenda, técnica (DTF o Vinil) y un consejo de diseño "streetwear". Máximo 50 palabras.`);
+            output.innerText = result;
+        }
+
+        async function generateAIQuote() {
+            const box = document.getElementById('ai-quote-box');
+            if (cart.length === 0) return;
+
+            box.classList.remove('hidden');
+            box.innerText = "Preparando tu mensaje personalizado...";
+            
+            const itemsStr = cart.map(i => i.name).join(', ');
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            
+            aiGeneratedMessage = await callGemini(`Genera un mensaje de pedido para WhatsApp. El cliente seleccionó: ${itemsStr}. El total es $${total}. Incluye un saludo épico de Urban Print MX y pregunta por sus archivos de diseño.`);
+            
+            box.innerText = aiGeneratedMessage;
+            document.getElementById('wa-final-btn').classList.remove('hidden');
+            document.getElementById('wa-final-btn').classList.add('flex');
+        }
+
+        function sendToWhatsApp() {
+            const phoneNumber = "tu-numero-aqui"; // REEMPLAZAR CON TU NÚMERO REAL
+            const encodedMsg = encodeURIComponent(aiGeneratedMessage);
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedMsg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
